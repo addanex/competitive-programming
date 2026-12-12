@@ -1,8 +1,10 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        temp = dict()
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        temp = {}
         for i in range(len(nums)):
-            if target - nums[i] in temp:
-                return [temp[target - nums[i]], i]
-            temp[nums[i]] = i
-
+            num = nums[i]
+            if num in temp:
+                return [temp[num], i]
+            req_num = target - num
+            temp[req_num] = i
+        
